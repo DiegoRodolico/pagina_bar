@@ -180,15 +180,27 @@ form.addEventListener("submit", e => {
     return;
   }
 
-  // Demo: no hay backend. En producción esto va a un endpoint o a un servicio de mail.
-  form.querySelector(".btn").textContent = "Enviando...";
-  setTimeout(() => {
-    $("#form-ok").hidden = false;
-    form.querySelector(".btn").textContent = "Pedir la reserva";
-    form.reset();
-    fecha.value = hoyISO;
-    selHora.value = "20:00";
-  }, 700);
+  const personas = $("#r-personas").value;
+  const hora = selHora.value;
+  const nota = $("#r-nota").value.trim();
+
+  let msg = `Hola! Quiero reservar una mesa\n`;
+  msg += `\n*Nombre:* ${nombre.value.trim()}`;
+  msg += `\n*Teléfono:* ${tel.value.trim()}`;
+  msg += `\n*Personas:* ${personas}`;
+  msg += `\n*Fecha:* ${f.value}`;
+  msg += `\n*Horario:* ${hora}`;
+  if (nota) msg += `\n*Nota:* ${nota}`;
+  msg += `\n\nGracias!`;
+
+  const waUrl = `https://wa.me/5491154184325?text=${encodeURIComponent(msg)}`;
+  window.open(waUrl, "_blank");
+
+  $("#form-ok").hidden = false;
+  form.querySelector(".btn").textContent = "Pedir la reserva";
+  form.reset();
+  fecha.value = hoyISO;
+  selHora.value = "20:00";
 });
 
 $$("#form-reserva input, #form-reserva select").forEach(c =>
